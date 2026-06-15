@@ -1,4 +1,11 @@
 {
+	"pnpm": {
+		"peerDependencyRules": {
+			"allowedVersions": {
+				"typescript": "6"
+			}
+		}
+	},
 	"name": "capacitor-app",
 	"version": "1.0.0",
 	"description": "An Amazing Capacitor App",
@@ -15,8 +22,10 @@
 		"preinstall": "npx only-allow pnpm"
 	},
 	"dependencies": {
+		"@capacitor/android": "^8.4.0",
 		"@capacitor/camera": "latest",
 		"@capacitor/core": "latest",
+		"@capacitor/ios": "^8.4.0",
 		"@capacitor/splash-screen": "latest",
 		"@tanstack/react-query": "^5.101.0",
 		"openapi-fetch": "^0.17.0",
