@@ -6,3 +6,5 @@ node_modules/
 .sourcemaps
 dist/
 openapi.json
+
+.playwright-mcp

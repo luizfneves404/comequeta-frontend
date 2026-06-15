@@ -1,11 +1,14 @@
 import { Camera, CameraResultType } from "@capacitor/camera";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { useEffect, useState } from "react";
+import { useAuth } from "./auth/AuthContext";
+import { AuthScreen } from "./auth/AuthScreen";
 import { TitleBar } from "./components/TitleBar";
 import "./App.css";
 
 function App() {
 	const [imageSrc, setImageSrc] = useState<string>();
+	const { isAuthenticated, isLoading, user, logout } = useAuth();
 
 	useEffect(() => {
 		SplashScreen.hide();
@@ -20,38 +23,41 @@ function App() {
 		}
 	}
 
+	if (isLoading) {
+		return (
+			<div>
+				<TitleBar>
+					<h1>Comé que Tá</h1>
+				</TitleBar>
+			</div>
+		);
+	}
+
+	if (!isAuthenticated) {
+		return (
+			<div>
+				<TitleBar>
+					<h1>Comé que Tá</h1>
+				</TitleBar>
+				<AuthScreen />
+			</div>
+		);
+	}
+
 	return (
 		<div>
 			<TitleBar>
-				<h1>Capacitor</h1>
+				<h1>Comé que Tá</h1>
 			</TitleBar>
 			<main className="main">
 				<p>
-					Capacitor makes it easy to build powerful apps for the app stores,
-					mobile web (Progressive Web Apps), and desktop, all with a single code
-					base.
-				</p>
-				<h2>Getting Started</h2>
-				<p>
-					You'll probably need a UI framework to build a full-featured app.
-					Might we recommend{" "}
-					<a target="_blank" href="http://ionicframework.com/" rel="noreferrer">
-						Ionic
-					</a>
-					?
+					Olá, <strong>{user?.name}</strong>! ({user?.email})
 				</p>
 				<p>
-					Visit <a href="https://capacitorjs.com">capacitorjs.com</a> for
-					information on using native features, building plugins, and more.
+					<button className="button" onClick={logout}>
+						Sair
+					</button>
 				</p>
-				<a
-					href="https://capacitorjs.com"
-					target="_blank"
-					className="button"
-					rel="noreferrer"
-				>
-					Read more
-				</a>
 				<h2>Tiny Demo</h2>
 				<p>This demo shows how to call Capacitor plugins. Say cheese!</p>
 				<p>
