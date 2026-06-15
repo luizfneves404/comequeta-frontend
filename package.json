@@ -11,12 +11,16 @@
 		"start": "vite",
 		"build": "vite build",
 		"preview": "vite preview",
+		"generate:api": "uv run --project ../comequeta-backend python ../comequeta-backend/scripts/generate_openapi.py ./openapi.json && openapi-typescript ./openapi.json -o ./src/api/schema.d.ts",
 		"preinstall": "npx only-allow pnpm"
 	},
 	"dependencies": {
 		"@capacitor/camera": "latest",
 		"@capacitor/core": "latest",
 		"@capacitor/splash-screen": "latest",
+		"@tanstack/react-query": "^5.101.0",
+		"openapi-fetch": "^0.17.0",
+		"openapi-react-query": "^0.5.4",
 		"react": "^19.2.7",
 		"react-dom": "^19.2.7"
 	},
@@ -26,6 +30,7 @@
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^6.0.2",
 		"babel-plugin-react-compiler": "^1.0.0",
+		"openapi-typescript": "^7.13.0",
 		"typescript": "^6.0.3",
 		"vite": "^8.0.16"
 	},
